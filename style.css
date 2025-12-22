@@ -157,3 +157,25 @@ body{
     width:48%;
     border-radius: 10px;
 }
+input[type="range"]{
+    width:68%;
+    margin: 10px;
+}
+input{
+    border-radius: 5px;
+}
+textarea{
+    border-radius: 15px;
+}
+.cty{
+    width: 60%;
+}
+#date{
+    width:60%;
+}
+#temp{
+    width:10%;
+}
+.wspeed{
+    width:52%;
+}

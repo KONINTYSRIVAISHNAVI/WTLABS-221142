@@ -10,6 +10,8 @@
         .table{
             width:80%;
             text-align:right;
+            margin-top: 30px;
+            margin-bottom: 30px;
         }
         .th{
             background-color:darkblue;
@@ -112,9 +114,16 @@
          </audio>
     </div>
 </div>
+<div>
+    <h2>Today's Weather</h2>
+    <iframe src="https://forecast7.com/en/17d39n78d49/hyderabad/" width="40%" height="500px" frameborder="0">
+    </iframe>
+    <iframe src="https://www.weather.com/" width="40%" height="500px" frameborder="0">
+    </iframe>
+</div>
 <h2 style="text-align: center; padding:auto;">Weather Table</h2>
 <div>
-    <table style="width:100%; text-align:center; border:1px solid black">
+    <table style="width:100%; text-align:center; border:1px solid black;margin-bottom: 30px;">
         <tr>
             <th style="border:1px solid black;padding:10px;background-color:skyblue;">Day</th>
             <th style="border:1px solid black;padding:10px;background-color:skyblue;">Temperature(&deg;C)</th>
@@ -250,6 +259,48 @@
             <td class="tds">8</td>
         </tr>
     </table>
+</div>
+<div style="padding:40px; width:40%; height:80%; background-color: white; color: black; text-align: justify; border-radius: 20px; margin-top: 30px;">
+    <h2><img src="C:\Users\Vyshnavi\Desktop\WT-lab1\images\cloudss.jpeg" alt="Weather img" style="width:50px; height:50px; border-radius: 40px;" >Weather Report Form</h2>
+    <form>
+        <label for="city">City:</label>
+        <input type="text" id="city" name="city" class="cty" required><br><br>
+        <label for="date">Date:</label>
+        <input type="date" id="date" name="date" required><br><br>
+        <label for="temp">Temperature (&deg;C):</label>
+        <input type="number" id="temp" name="temperature" required><br><br>
+        <label >Weather Condition:</label>
+        <input type="radio" id="wcon" name="wecon"><label for="wcon">Sunny</label>
+        <input type="radio" id="wcon" name="wecon" checked><label for="wcon">Cloudy</label>
+        <input type="radio" id="wcon" name="wecon"><label for="wcon">Rainy</label>
+        <br><br>
+        <label>Wind Speed:</label>
+        <select class="wspeed">
+            <option value="">--Select wind speed--</option>
+            <option value="calm">Calm (0-5 km/h)</option>
+            <option value="light">Light Breeze (6-15 km/h)</option>
+            <option value="moderate">Moderate Breeze (16-25 km/h)</option>
+            <option value="strong">Strong Breeze (26-40 km/h)</option>
+            <option value="windy">Windy (41-60 km/h)</option>
+            <option value="stormy">Stormy (Above 60 km/h)</option>
+        </select>
+        <br><br>
+        <label for="precip">Precipitation:</label><br>
+        <input type="range" id="precip" name="Precipitation" min="0" max="100" value="30" oninput="precipValue.value=this.value+'%'">
+        <br>
+        <span>0%</span>
+        <output id="precipValue">30%</output>
+        <span style="float:;">!00%</span>
+        <br><br>
+        <label for="file" >Attach File:</label><br>
+        <input type="file" id="file" name="file" >
+        <br><br>
+        <label for="comments">Comments:</label><br>
+        <textarea id="comments" name="comments" placeholder="enter your comments"  rows="5" cols="55"></textarea>
+        <br><br>
+        <input type="submit" name="submit" class="sub">
+        <input type="reset" name="reset" class="res" >
+    </form>
 </div>
 </body>
 </html>
