@@ -1,0 +1,15 @@
+.tables{
+    border:1px solid black;
+    padding:10px;
+    background-color:skyblue;
+    text-align: left;
+}
+.ths{
+     border:1px solid black;
+     padding: 8px;
+     background-color:violet;
+}
+.tds{
+    border:1px solid black;
+    padding: 8px;
+}
