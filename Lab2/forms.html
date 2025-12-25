@@ -1,0 +1,114 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<device-width>, initial-scale=1.0">
+    <link rel="stylesheet" href="forms.css">
+    <title>Forms</title>
+</head>
+<body>
+    <div style="padding:40px; width:40%; height:80%; background-color: lightgreen; color: black; text-align: justify; border-radius: 20px; margin-top: 30px;">
+        <h2><img src="C:\Users\Vyshnavi\Desktop\WT-lab1\images\cloudss.jpeg" alt="Weather img" style="width:50px; height:50px; border-radius: 40px;" >Weather Report Form</h2>
+        <form>
+            <label for="city">City:</label>
+            <input type="text" id="city" name="city" class="cty" required><br><br>
+            <label for="date">Date:</label>
+            <input type="date" id="date" name="date" required><br><br>
+            <label for="temp">Temperature (&deg;C):</label>
+            <input type="number" id="temp" name="temperature" required><br><br>
+            <label >Weather Condition:</label>
+            <input type="radio" id="wcon" name="wecon"><label for="wcon">Sunny</label>
+            <input type="radio" id="wcon" name="wecon" checked><label for="wcon">Cloudy</label>
+            <input type="radio" id="wcon" name="wecon"><label for="wcon">Rainy</label>
+            <br><br>
+            <label>Wind Speed:</label>
+            <select class="wspeed">
+                <option value="">--Select wind speed--</option>
+                <option value="calm">Calm (0-5 km/h)</option>
+                <option value="light">Light Breeze (6-15 km/h)</option>
+                <option value="moderate">Moderate Breeze (16-25 km/h)</option>
+                <option value="strong">Strong Breeze (26-40 km/h)</option>
+                <option value="windy">Windy (41-60 km/h)</option>
+                <option value="stormy">Stormy (Above 60 km/h)</option>
+            </select>
+            <br><br>
+            <label for="precip">Precipitation:</label><br>
+            <input type="range" id="precip" name="Precipitation" min="0" max="100" value="30" oninput="precipValue.value=this.value+'%'">
+            <br>
+            <span>0%</span>
+            <output id="precipValue">30%</output>
+            <span style="float:;">!00%</span>
+            <br><br>
+            <label for="file" >Attach File:</label><br>
+            <input type="file" id="file" name="file" >
+            <br><br>
+            <label for="comments">Comments:</label><br>
+            <textarea id="comments" name="comments" placeholder="enter your comments"  rows="5" cols="55"></textarea>
+            <br><br>
+            <input type="submit" name="submit" class="sub">
+            <input type="reset" name="reset" class="res" >
+        </form>
+    </div>
+    <div class="cards">
+        <div>
+            <h2>Location Search</h2>
+        </div>
+        <form>
+            <div class="search-box">
+                <input type="text" id="txt" placeholder="Enter city or zip code" required>
+            </div>
+            <div class="search-button">
+                <button>Search</button>
+            </div>
+            <div class="cities">
+                <span>London</span>
+                <span>Tame</span>
+                <span>Tokyo</span>
+                <span>Sydney</span>
+            </div>
+        </form>
+    </div>
+    <div class="submitwr">
+        <h2>Submit Weather Report</h2>
+        <form>
+            <label>Current Weather<sup>*</sup></label> <br><br>
+            <select class="select" required>
+                <option value="sunny">🌞 Sunny</option>
+                <option value="windy">🌬 Windy</option>
+                <option value="cloudy">☁ Cloudy</option>
+                <option value="rainy">🌧 Rainy</option>
+                <option value="stormy">🌩 Stormy</option>
+            </select> <br><br>
+            <label for="loc">Location<sup>*</sup></label><br><br>
+            <div class="locn"><input type="text" id="loc" placeholder="Enter city Address" required></div><br><br>
+            <label>Description</label><br><br>
+            <textarea></textarea><br><br>
+            <label>
+                <input type="file" accept="image/*" hidden>
+            📷 Add Photo (optional)
+            </label><br><br>
+            <button>Submit Report</button>
+        </form>
+    </div>
+    <div class="reportis">
+        <h1>Feedback/Report Issue</h1>
+        <label for="report">Report Type<sup>*</sup></label><br><br>
+        <select>
+            <option value="bug">Bug Report</option>
+            <option value="incorrect weather">Incorrect Weather Data</option>
+            <option value="UI/Design issue">UI/Design Issue</option>
+            <option value="Feature request">Feature Request</option>
+            <option value="notification issue">Notification Issue</option>
+            <option value="general feedback">General Feedback</option>
+        </select><br><br>
+        <label for="email">Your Email Address<sup>*</sup></label><br><br>
+        <input type="email" name="email" id="email" placeholder="Enter your email" required><br><br>
+        <label for="desc">Description</label><br><br>
+        <textarea></textarea><br><br>
+        <div class="email"><label>Email</label><input type="checkbox" checked></div><br>
+        <div class="sms"><label>SMS</label><input type="checkbox" checked></div><br>
+        <div class="dfn"><label>Daily Forecast</label><input type="checkbox" checked></div><br>
+        <button>Save Preferences</button>
+    </div>
+</body>
+</html>
