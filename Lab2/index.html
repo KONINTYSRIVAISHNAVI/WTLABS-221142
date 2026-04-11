@@ -2,84 +2,211 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=<device-width>, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="table.css">
-    <title>Document</title>   
+    <title>Weather App</title>   
 </head>
+
 <body>
 <div class="app">
+
+    <!-- NAVBAR -->
     <div class="navbar">
-        <div class="logo"><img src="c:\Users\Vyshnavi\Downloads\weather.jpg" class="e">Weather</div>
+        <div class="logo">
+            <img src="c:\Users\Vyshnavi\Downloads\weather.jpg" class="e">Weather
+        </div>
         <div class="menu">
             <a href="forms.html">Forms</a>
             <a href="table.html">Tables</a>
             <a href="audiovideo.html">AudioVideo</a>
         </div>
     </div>
+
+    <!-- MAIN CARD -->
     <div class="card">
+        
+        <!-- LEFT -->
         <div class="left">
-            <h1>NEW YORK</h1>
+            <h1 id="city">NEW YORK</h1>
             <p class="date">Tuesday, April 23 10:20 AM</p>
-            <div class="temp">22&deg;C</div>
-            <p class="status">Sunny</p>
+            <div class="temp" id="temp">22°C</div>
+            <p class="status" id="status">Sunny</p>
         </div>
+
+        <!-- CENTER -->
         <div class="center">
             <img src="c:\Users\Vyshnavi\Downloads\weather.jpg" class="a">
         </div>
+
+        <!-- RIGHT -->
         <div class="right">
-            <input type="text" placeholder="Enter city">
-            <button>Search</button>
-            <p>🌬 Wind:<b> 5.2 km/h</b></p>
-            <p>💧 Humidity: <b>68%</b></p>
-            <p>📈 Pressure:<b>1012 hpa</b></p>
+            <input type="text" id="searchInput" placeholder="Enter city">
+            <button id="searchBtn">Search</button>
+
+            <p>🌬 Wind:<b id="wind"> 5.2 km/h</b></p>
+            <p>💧 Humidity: <b id="humidity">68%</b></p>
+            <p>📈 Pressure:<b id="pressure">1012 hpa</b></p>
         </div>
     </div>
+
+    <!-- HEADINGS -->
     <div class="h2">
-    <h2>5-Day Forecast</h2>
-    <h2>Weather Details</h2>
+        <h2>5-Day Forecast</h2>
+        <h2>Weather Details</h2>
     </div>
+
+    <!-- FORECAST -->
     <div class="forecast">
         <div class="day">
             <p>Wed</p>
             <img src="c:\Users\Vyshnavi\Downloads\weather.jpg" class="b">
-            <p>24&deg;/18&deg;</p>
+            <p>24°/18°</p>
             <p>High|low</p>
         </div>
+
         <div class="day">
             <p>Thu</p>
             <img src="c:\Users\Vyshnavi\Downloads\sunrise.jpg" class="d">
-            <p>21&deg;/16&deg;</p>
+            <p>21°/16°</p>
             <p>High|low</p>
         </div>
+
         <div class="day">
             <p>Fri</p>
             <img src="c:\Users\Vyshnavi\Downloads\cloud.jpg" class="c">
-            <p>25&deg;/19&deg;</p>
+            <p>25°/19°</p>
             <p>High|low</p>
         </div>
+
         <div class="day">
             <p>Sat</p>
             <img src="c:\Users\Vyshnavi\Downloads\weather.jpg" class="b">
-            <p>23&deg;/17&deg;</p>
+            <p>23°/17°</p>
             <p>High|low</p>
         </div>
+
+        <!-- WEATHER DETAILS -->
         <div class="weather-details">
             <div class="icon"><img src="c:\Users\Vyshnavi\Downloads\arr.jpg" class="arrow"></div>
             <div class="value">5.2 <span>km/h</span></div>
-            <div class="label">10112</div>
+            <div class="label">Wind</div>
         </div>
+
         <div class="weather-details">
-             <div class="icon"><img src="c:\Users\Vyshnavi\Downloads\drop.jpg" class="drop"></div>
-             <div class="value">68 <span>%</span></div>
-             <div class="label">Pressure</div>
+            <div class="icon"><img src="c:\Users\Vyshnavi\Downloads\drop.jpg" class="drop"></div>
+            <div class="value">68 <span>%</span></div>
+            <div class="label">Humidity</div>
         </div>
+
         <div class="weather-details">
             <div class="icon"><img src="c:\Users\Vyshnavi\Downloads\sunrise.jpg" class="sun"></div>
-            <div class="value">6:04<span>AM</span></div>
+            <div class="value">6:04 <span>AM</span></div>
             <div class="label">Sunrise</div>
         </div>
     </div>
+
 </div>
+
+<!-- ================= JAVASCRIPT ================= -->
+<script>
+
+/* VARIABLES */
+const appName = "Weather App";
+let city = "New York";
+let temperature = 22;
+let status = "Sunny";
+
+console.log(appName, city, temperature);
+
+document.getElementById("city").innerText = city;
+document.getElementById("temp").innerText = temperature + "°C";
+document.getElementById("status").innerText = status;
+
+
+/* FUNCTIONS */
+function updateWeather(newCity) {
+    city = newCity;
+    temperature = Math.floor(Math.random() * 10) + 20;
+    status = "Cloudy";
+
+    document.getElementById("city").innerText = city;
+    document.getElementById("temp").innerText = temperature + "°C";
+    document.getElementById("status").innerText = status;
+}
+
+const convertToF = (c) => (c * 9/5) + 32;
+
+const showFahrenheit = function() {
+    alert("Temp in Fahrenheit: " + convertToF(temperature));
+};
+
+
+/* OBJECT + METHOD */
+let weatherObj = {
+    wind: 5.2,
+    humidity: 68,
+    pressure: 1012,
+
+    updateHumidity: function(val) {
+        this.humidity = val;
+        return this.humidity;
+    }
+};
+
+console.log(weatherObj);
+
+function updateDetails() {
+    let newHumidity = weatherObj.updateHumidity(80);
+    document.getElementById("humidity").innerText = newHumidity + "%";
+}
+
+
+/* POPUPS */
+function searchCityPopup() {
+    let inputCity = prompt("Enter city name:");
+
+    if (inputCity) {
+        let confirmBox = confirm("Search weather for " + inputCity + "?");
+
+        if (confirmBox) {
+            alert("Showing weather for " + inputCity);
+            updateWeather(inputCity);
+        } else {
+            alert("Cancelled");
+        }
+    }
+}
+
+
+/* EVENTS */
+
+// Click
+document.getElementById("searchBtn").addEventListener("click", function() {
+    let input = document.getElementById("searchInput").value;
+
+    if (input === "") {
+        alert("Please enter city");
+    } else {
+        updateWeather(input);
+    }
+});
+
+// Input
+document.getElementById("searchInput").addEventListener("input", function() {
+    document.getElementById("status").innerText = "Typing: " + this.value;
+});
+
+// Mouseover
+document.getElementById("searchBtn").addEventListener("mouseover", function() {
+    this.style.backgroundColor = "orange";
+});
+
+document.getElementById("searchBtn").addEventListener("mouseout", function() {
+    this.style.backgroundColor = "";
+});
+
+</script>
+
 </body>
 </html>
